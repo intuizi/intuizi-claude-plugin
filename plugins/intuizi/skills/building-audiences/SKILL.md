@@ -31,7 +31,11 @@ data to a partner destination. So the order of operations and the confirmation p
    `processing`, in the same turn, and repeat until it is `completed`, `blocked` or `failed`. If it
    still answers `pending` after about 8 calls (about 2 minutes), stop, tell the user the estimate
    is still running, give them `data[0].id` and read it again later. A `blocked` result explains
-   why, often a date window outside coverage.
+   why, often a date window outside coverage. When the organization is billed in credits (the
+   tools list includes `quote_audience`), an estimate costs 0.1 credits: the first of every 10 is
+   charged 1 credit, which pays for the next 9 too. Tell the user before you estimate. An estimate
+   that shares the run of an identical recent one (`data[0].reused_from`) costs nothing, and one
+   that fails or is blocked gives its place back.
 3. **Quote the price when the organization is billed in credits.** The tools list then includes
    `quote_audience`. Call it with the exact body you will send to `create_audience`: it validates
    the same way, creates nothing and is free. `data[0].credits` is the price and
