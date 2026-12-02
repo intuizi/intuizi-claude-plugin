@@ -6,7 +6,7 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "No change to this package. Version 1.0.10 tells the audience skill of the Claude plugin that a size estimate costs 0.1 credits for an organization billed in credits. This package does not include the skill, so both listings keep one version."
+        "release_notes": "No change to this package. Version 1.0.11 has the audience skill of the Claude plugin describe the ratios of a Transactions estimate in words, without field names. This package does not include the skill, so both listings keep one version."
       }
     }
   },
@@ -31,5 +31,5 @@
   },
   "mcpServers": "./.mcp.json",
   "name": "app-6ab5004a37dc81918472cf526729e745",
-  "version": "1.0.10"
+  "version": "1.0.11"
 }
