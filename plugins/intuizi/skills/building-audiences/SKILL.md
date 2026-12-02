@@ -63,12 +63,13 @@ data to a partner destination. So the order of operations and the confirmation p
   and is still metered on the bytes it reads. For a POI, Transactions or CTV dataset a fast answer
   equals a full estimate run on the same data, and a full estimate run later can differ a little
   as new data arrives. A fast Transactions answer leaves `transactions`, `amount`,
-  `online_transactions` and the four ratios (`avg_amount_per_scid`, `avg_transaction_value`,
-  `avg_transactions_per_scid` and `online_share`) `null` in `data[0].estimate.totals`, not `0`:
-  the sketches hold no amounts. Other estimates, and the few POI, Transactions and CTV estimates
-  that fall back, are answered by a worker and can take minutes, for example AND, OR, NOTIN, and
-  city, DMA or ZIP requests. A SKUs estimate is always answered by a worker, never a fast
-  answer: poll it with `get_audience_estimate` like any other worker estimate.
+  `online_transactions` and the four ratios (the average amount and the average number of
+  transactions per person, `avg_transaction_value` and `online_share`) `null` in
+  `data[0].estimate.totals`, not `0`: the sketches hold no amounts. Other estimates, and the few
+  POI, Transactions and CTV estimates that fall back, are answered by a worker and can take
+  minutes, for example AND, OR, NOTIN, and city, DMA or ZIP requests. A SKUs estimate is always
+  answered by a worker, never a fast answer: poll it with `get_audience_estimate` like any other
+  worker estimate.
 - **The Transactions dataset is type `Transactions`, reference group `transactions`.** Its
   activation limits are `transactions_spend_limit` / `_min` / `_max` and `transactions_txn_limit` /
   `_min` / `_max`. An audience built from the retired merchant-level dataset reads as type
